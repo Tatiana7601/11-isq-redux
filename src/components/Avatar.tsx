@@ -1,6 +1,6 @@
 import {useDispatch, useSelector} from "react-redux";
 import type {IcqInterface, UserInterface} from "../utils/constants.ts";
-import {changeAvatar} from "../actions/icqActions.ts";
+import {changeAvatar} from "../features/user/userSlice";
 
 interface Props {
     size?: string

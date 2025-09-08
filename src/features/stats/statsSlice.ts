@@ -5,25 +5,31 @@ export interface StatsState{
     following: number;
 }
 
-const initialState: StatsState = {
-    followers: 0,
-    following: 0
-};
-
-interface ChangeStatsPayload{
-    statsType: keyof StatsState;
-    sum: number;
+interface StatsPayload{
+    statsType: keyof StatsInterface,
+    sum: number
 }
+
+
 
 const  statsSlice = createSlice({
     name:'stats',
-    initialState,
-    reducers: {
-        changeStats: (state, action: PayloadAction<ChangeStatsPayload>) => {
-            const { statsType, sum } = action.payload;
-            state[statsType] = Math.max(0, state[statsType] + sum);
-        },
+    initialState:{
+        followers: 0,
+        following: 0
     },
+    reducers: {
+        changeStats: {
+            reducer:(state, action:PayloadAction<StatsPayload>) => {
+                const res=state[action.payload.statsType] + action.payload.sum;
+                state[action.payload.statsType] = res >= 0 ? res :0;
+
+            },
+            prepare:(StatsType:keyof StatsInterface,sum:number)=>({
+                payload:{StatsType,sum}
+            })
+        }
+    }
 });
 
 export const {changeStats} = statsSlice.actions;

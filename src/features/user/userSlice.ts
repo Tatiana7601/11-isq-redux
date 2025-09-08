@@ -1,24 +1,20 @@
-import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
-
-export interface UserState {
-    name:string;
-    avatar:string;
-}
-
-const initialState: UserState = {
-    name:'Monster',
-    avatar: "https://gravatar.com/avatar/000?d=monsterid"
-}
+import {createSlice} from "@reduxjs/toolkit";
 
 const userSlice = createSlice({
     name:'user',
-    initialState,
+    initialState:{
+        name:'Monster',
+        avatar: "https://gravatar.com/avatar/000?d=monsterid"
+    },
     reducers:{
-        changeAvatar: (state, action:PayloadAction<string>) => {
-            state.avatar = action.payload;
+        changeAvatar: (state, action) => {
+            state.avatar = action.payload || state.avatar;
+        },
+        changeName: (state, action) => {
+            state.name = action.payload || state.name;
         }
     }
 })
 
-export const{changeAvatar} = userSlice.actions;
+export const{changeAvatar, changeName} = userSlice.actions;
 export default userSlice.reducer;

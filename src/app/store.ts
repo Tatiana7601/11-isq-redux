@@ -1,13 +1,15 @@
 import {configureStore} from "@reduxjs/toolkit";
-import userSlice from "../features/user/userSlice.ts";
-import statsSlice from "../features/stats/statsSlice.ts";
+import user from "../features/user/userSlice.ts";
+import stats from "../features/stats/statsSlice.ts";
 
 
 export const store = configureStore({
    reducer:{
-      user: userSlice,
-      stats: statsSlice
+      user,
+      stats
    }
 })
 
 
+export type RootState = ReturnType<typeof store.getState>
+export type AppDispatch = typeof store.dispatch
